@@ -23,7 +23,7 @@ public class HW9 : ModuleRules
 
 		PublicIncludePaths.AddRange(new string[] 
 		{
-			"HW9"
+			"HW9", "Player"
 		});
 
 		// Uncomment if you are using Slate UI

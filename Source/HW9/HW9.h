@@ -49,4 +49,19 @@ public:
 
 		return NetModeString;
 	}
+
+	static FString GetRoleString(const AActor* InActor)
+	{
+		FString RoleString = TEXT("None");
+
+		if (IsValid(InActor) == true)
+		{
+			FString LocalRoleString = UEnum::GetValueAsString(TEXT("Engine.ENetRole"), InActor->GetLocalRole());
+			FString RemotoRoleString = UEnum::GetValueAsString(TEXT("Engine.ENetRole"), InActor->GetRemoteRole());
+
+			RoleString = FString::Printf(TEXT("%s / %s"), *LocalRoleString, *RemotoRoleString);
+		}
+
+		return RoleString;
+	}
 };
